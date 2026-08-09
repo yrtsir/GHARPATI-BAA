@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Find a Home — GHARPATTI BAA{% endblock %}
+{% block content %}
+<div class="container section-padding">
+
+    <div class="page-header">
+        <p class="section-label mb-1">Browse</p>
+        <h2>Find Your Perfect Home</h2>
+        <p>{{ houses|length }} house{{ houses|length|pluralize }} available right now</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- FILTER SIDEBAR -->
+        <div class="col-lg-3">
+            <div class="card p-3" style="position: sticky; top: 90px;">
+                <h6 class="mb-3" style="font-weight:600;"><i class="bi bi-sliders"></i> Filters</h6>
+                <form method="get">
+                    <div class="mb-3">
+                        <label class="form-label small">Search</label>
+                        {{ form.q }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small">Area</label>
+                        {{ form.area }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small">House Type</label>
+                        {{ form.house_type }}
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="form-label small">Min Price</label>
+                            {{ form.min_price }}
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small">Max Price</label>
+                            {{ form.max_price }}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="form-label small">Min Bedrooms</label>
+                            {{ form.bedrooms }}
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small">Min Bathrooms</label>
+                            {{ form.bathrooms }}
+                        </div>
+                    </div>
+                    <div class="form-check-row mb-3">
+                        <div class="form-check">
+                            {{ form.furnished }}
+                            <label class="form-check-label small">Furnished</label>
+                        </div>
+                        <div class="form-check">
+                            {{ form.parking }}
+                            <label class="form-check-label small">Parking</label>
+                        </div>
+                        <div class="form-check">
+                            {{ form.pet_friendly }}
+                            <label class="form-check-label small">Pet Friendly</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small">Sort By</label>
+                        {{ form.sort }}
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Apply Filters</button>
+                    <a href="{% url 'house_list' %}" class="btn btn-outline-secondary w-100 mt-2">Clear All</a>
+                </form>
+            </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="col-lg-9">
+            <div class="row g-4">
+                {% for house in houses %}
+                    {% include 'components/house_card.html' %}
+                {% empty %}
+                    <div class="empty-state">
+                        <i class="bi bi-house-x"></i>
+                        <p class="mb-0">No houses match your filters. Try adjusting them.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

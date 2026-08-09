@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — GHARPATTI BAA{% endblock %}
+{% block content %}
+<div class="container section-padding">
+    <div class="page-header">
+        <p class="section-label mb-1">{% if role == 'owner' %}Owner Dashboard{% else %}Tenant Dashboard{% endif %}</p>
+        <h2>Welcome, {{ user.username }}</h2>
+    </div>
+
+    {% if role == 'owner' %}
+        <div class="row g-3 mb-5">
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-houses stat-icon"></i>
+                    <div class="stat-number">{{ total_houses }}</div>
+                    <div class="stat-label">Total Houses</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-check-circle stat-icon"></i>
+                    <div class="stat-number">{{ available_houses }}</div>
+                    <div class="stat-label">Available</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-key stat-icon"></i>
+                    <div class="stat-number">{{ rented_houses }}</div>
+                    <div class="stat-label">Rented</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-hourglass-split stat-icon"></i>
+                    <div class="stat-number">{{ pending_requests }}</div>
+                    <div class="stat-label">Pending Requests</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap mb-5">
+            <a href="{% url 'add_house' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add House</a>
+            <a href="{% url 'my_houses' %}" class="btn btn-outline-primary">My Houses</a>
+            <a href="{% url 'received_requests' %}" class="btn btn-outline-primary">Rental Requests</a>
+            <a href="{% url 'profile' %}" class="btn btn-outline-secondary">Profile</a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <h6 class="dashboard-section-title">Recent Houses</h6>
+                {% for house in recent_houses %}
+                    <div class="list-row-card d-flex justify-content-between align-items-center py-2 px-3 mb-2">
+                        <span class="small">{{ house.title }}</span>
+                        <span class="status-pill {{ house.status }}">{{ house.get_status_display }}</span>
+                    </div>
+                {% empty %}
+                    <p class="text-muted small">No houses added yet.</p>
+                {% endfor %}
+            </div>
+            <div class="col-lg-6">
+                <h6 class="dashboard-section-title">Recent Requests</h6>
+                {% for r in recent_requests %}
+                    <div class="list-row-card d-flex justify-content-between align-items-center py-2 px-3 mb-2">
+                        <span class="small">{{ r.tenant.username }} — {{ r.house.title }}</span>
+                        <span class="status-pill {{ r.status }}">{{ r.get_status_display }}</span>
+                    </div>
+                {% empty %}
+                    <p class="text-muted small">No requests received yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+    {% else %}
+        <div class="row g-3 mb-5">
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-heart stat-icon"></i>
+                    <div class="stat-number">{{ favorite_count }}</div>
+                    <div class="stat-label">Favorites</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-hourglass-split stat-icon"></i>
+                    <div class="stat-number">{{ pending_requests }}</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-check-circle stat-icon"></i>
+                    <div class="stat-number">{{ approved_requests }}</div>
+                    <div class="stat-label">Approved</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-x-circle stat-icon"></i>
+                    <div class="stat-number">{{ rejected_requests }}</div>
+                    <div class="stat-label">Rejected</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap mb-5">
+            <a href="{% url 'house_list' %}" class="btn btn-primary">Browse Houses</a>
+            <a href="{% url 'favorites' %}" class="btn btn-outline-primary">Favorites</a>
+            <a href="{% url 'my_requests' %}" class="btn btn-outline-primary">My Requests</a>
+            <a href="{% url 'profile' %}" class="btn btn-outline-secondary">Profile</a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <h6 class="dashboard-section-title">Recent Favorites</h6>
+                {% for fav in recent_favorites %}
+                    <div class="list-row-card py-2 px-3 mb-2">
+                        <a href="{% url 'house_detail' fav.house.pk %}" class="small text-decoration-none" style="color: var(--dark-color);">{{ fav.house.title }}</a>
+                    </div>
+                {% empty %}
+                    <p class="text-muted small">No favorites yet.</p>
+                {% endfor %}
+            </div>
+            <div class="col-lg-6">
+                <h6 class="dashboard-section-title">Recent Requests</h6>
+                {% for r in recent_requests %}
+                    <div class="list-row-card d-flex justify-content-between align-items-center py-2 px-3 mb-2">
+                        <span class="small">{{ r.house.title }}</span>
+                        <span class="status-pill {{ r.status }}">{{ r.get_status_display }}</span>
+                    </div>
+                {% empty %}
+                    <p class="text-muted small">No requests sent yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Add House — GHARPATTI BAA{% endblock %}
+{% block content %}
+<div class="container section-padding" style="max-width: 800px;">
+    <div class="card border-0" style="box-shadow: 0 8px 32px rgba(20,51,44,0.1);">
+        <div class="form-card-header">
+            <h3>List a New Property</h3>
+            <p class="mb-0" style="opacity: 0.85;">Fill in the details below to publish your house on GHARPATTI BAA</p>
+        </div>
+        <div class="form-card-body">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <p class="form-section-title">Basic Information</p>
+                <div class="mb-3">
+                    <label class="form-label">{{ form.title.label }}</label>
+                    {{ form.title }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">{{ form.description.label }}</label>
+                    {{ form.description }}
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">{{ form.image.label }}</label>
+                    {{ form.image }}
+                </div>
+
+                <p class="form-section-title">Location & Pricing</p>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.area.label }}</label>
+                        {{ form.area }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">{{ form.price.label }} (Rs. / month)</label>
+                        {{ form.price }}
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">{{ form.address.label }}</label>
+                        {{ form.address }}
+                    </div>
+                </div>
+
+                <p class="form-section-title">Property Details</p>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label class="form-label">{{ form.house_type.label }}</label>
+                        {{ form.house_type }}
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">{{ form.bedrooms.label }}</label>
+                        {{ form.bedrooms }}
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">{{ form.bathrooms.label }}</label>
+                        {{ form.bathrooms }}
+                    </div>
+                </div>
+
+                <p class="form-section-title">Amenities</p>
+                <div class="form-check-row mb-4">
+                    <div class="form-check">
+                        {{ form.parking }}
+                        <label class="form-check-label">Parking Available</label>
+                    </div>
+                    <div class="form-check">
+                        {{ form.furnished }}
+                        <label class="form-check-label">Furnished</label>
+                    </div>
+                    <div class="form-check">
+                        {{ form.pet_friendly }}
+                        <label class="form-check-label">Pet Friendly</label>
+                    </div>
+                </div>
+
+                <p class="form-section-title">Availability</p>
+                <div class="mb-4" style="max-width: 260px;">
+                    <label class="form-label">{{ form.status.label }}</label>
+                    {{ form.status }}
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2">Publish Listing</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

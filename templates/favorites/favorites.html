@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}My Favorites — GHARPATTI BAA{% endblock %}
+{% block content %}
+<div class="container section-padding">
+    <div class="page-header">
+        <p class="section-label mb-1">Saved</p>
+        <h2><i class="bi bi-heart-fill text-danger"></i> My Favorites</h2>
+        <p>{{ favorites|length }} house{{ favorites|length|pluralize }} saved</p>
+    </div>
+    <div class="row g-4">
+        {% for favorite in favorites %}
+            {% with house=favorite.house %}
+                {% include 'components/house_card.html' %}
+            {% endwith %}
+        {% empty %}
+            <div class="empty-state">
+                <i class="bi bi-heart"></i>
+                <p class="mb-0">You haven't favorited any houses yet. <a href="{% url 'house_list' %}">Browse houses</a>.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

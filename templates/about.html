@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}About Us — GHARPATTI BAA{% endblock %}
+{% block content %}
+
+<section class="hero-section text-white" style="padding-top: 4.5rem; padding-bottom: 4.5rem;">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative text-center">
+        <p class="section-label mb-2" style="color: var(--accent-color);">About Us</p>
+        <h1>Built to Make House Hunting Honest</h1>
+        <p class="lead mt-2" style="opacity: 0.9;">GHARPATTI BAA connects tenants and property owners directly — no brokers, no guesswork.</p>
+    </div>
+</section>
+
+<section class="container section-padding">
+    <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+            <p class="section-label mb-2">Our Story</p>
+            <h2 class="mb-3">Why We Built GHARPATTI BAA</h2>
+            <p class="text-muted">
+                Finding a place to rent in Nepal has traditionally meant scattered Facebook groups,
+                unreliable brokers, and no real way to track whether a listing is even still available.
+                GHARPATTI BAA was built to fix that — a single, transparent platform where tenants can
+                search verified listings and communicate directly with owners, and owners can manage
+                their properties and requests without a middleman taking a cut.
+            </p>
+            <p class="text-muted">
+                Every listing, request, and approval on the platform follows clear, consistent rules —
+                so nothing is ever left in a confusing or contradictory state.
+            </p>
+        </div>
+        <div class="col-lg-6">
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="stat-card">
+                        <div class="stat-number">{{ total_houses }}</div>
+                        <div class="stat-label">Listings</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="stat-card">
+                        <div class="stat-number">{{ total_areas }}</div>
+                        <div class="stat-label">Areas Covered</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="stat-card">
+                        <div class="stat-number">{{ total_owners }}</div>
+                        <div class="stat-label">Property Owners</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="stat-card">
+                        <div class="stat-number">{{ total_tenants }}</div>
+                        <div class="stat-label">Tenants</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-white section-padding">
+    <div class="container">
+        <p class="text-center section-label mb-2">What We Stand For</p>
+        <h2 class="text-center mb-5">Our Values</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <i class="bi bi-eye fs-1 mb-3" style="color: var(--primary-color);"></i>
+                <h5>Transparency</h5>
+                <p class="text-muted">Clear pricing, clear availability, and clear communication — always.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="bi bi-people fs-1 mb-3" style="color: var(--primary-color);"></i>
+                <h5>Direct Connection</h5>
+                <p class="text-muted">Tenants and owners talk to each other directly, with no middlemen.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="bi bi-shield-check fs-1 mb-3" style="color: var(--primary-color);"></i>
+                <h5>Trust</h5>
+                <p class="text-muted">Every request follows consistent rules, so nothing is left ambiguous.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="text-white text-center section-padding" style="background-color: var(--primary-color);">
+    <div class="container">
+        <h2 class="mb-3">Ready to Find Your Next Home?</h2>
+        <a href="{% url 'house_list' %}" class="btn btn-accent rounded-pill px-5">Browse Houses</a>
+    </div>
+</section>
+
+{% endblock %}

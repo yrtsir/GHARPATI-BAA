@@ -1,0 +1,44 @@
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <i class="bi bi-house-heart-fill"></i> GHARPATTI BAA
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'house_list' %}">Find a Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+
+                {% if user.is_authenticated and user.profile.role == 'owner' %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'my_houses' %}">My Houses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'add_house' %}">Add House</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'received_requests' %}">Requests</a></li>
+                {% endif %}
+            </ul>
+
+            <ul class="navbar-nav ms-auto">
+                {% if user.is_authenticated %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li>
+                    {% if user.profile.role == 'tenant' %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'favorites' %}">Favorites</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'my_requests' %}">My Requests</a></li>
+                    {% endif %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}"><i class="bi bi-person-circle"></i> Profile</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-sm btn-outline-light ms-2 px-3" href="{% url 'logout' %}">Logout</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-sm btn-accent ms-2 px-3" href="{% url 'register' %}">Register</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

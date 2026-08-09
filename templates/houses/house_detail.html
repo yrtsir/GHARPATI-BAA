@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}{{ house.title }} — GHARPATTI BAA{% endblock %}
+{% block content %}
+<div class="container section-padding">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            {% if house.image %}
+                <img src="{{ house.image.url }}" class="img-fluid rounded-xl w-100 mb-4" style="max-height: 420px; object-fit:cover;">
+            {% else %}
+                <div class="bg-secondary bg-opacity-10 rounded-xl d-flex align-items-center justify-content-center mb-4" style="height: 300px;">
+                    <i class="bi bi-house-door fs-1 text-secondary"></i>
+                </div>
+            {% endif %}
+
+            <h2>{{ house.title }}</h2>
+            <p class="text-muted"><i class="bi bi-geo-alt"></i> {{ house.address }}, {{ house.area.name|default:"—" }}</p>
+            <p class="fs-3 fw-bold" style="color: var(--primary-color);">Rs. {{ house.price|floatformat:0 }} / month</p>
+
+            <div class="d-flex gap-4 text-muted mb-4">
+                <span><i class="bi bi-door-closed"></i> {{ house.bedrooms }} Bedrooms</span>
+                <span><i class="bi bi-droplet"></i> {{ house.bathrooms }} Bathrooms</span>
+                {% if house.parking %}<span><i class="bi bi-car-front"></i> Parking</span>{% endif %}
+                {% if house.furnished %}<span><i class="bi bi-house-check"></i> Furnished</span>{% endif %}
+                {% if house.pet_friendly %}<span><i class="bi bi-heart"></i> Pet Friendly</span>{% endif %}
+            </div>
+
+            <h5>Description</h5>
+            <p>{{ house.description }}</p>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card p-4">
+                <p class="mb-2"><strong>Status:</strong>
+                    <span class="badge bg-{% if house.status == 'available' %}success{% elif house.status == 'rented' %}secondary{% else %}warning{% endif %}">
+                        {{ house.get_status_display }}
+                    </span>
+                </p>
+                <p class="mb-3"><strong>Listed by:</strong> {{ house.owner.username }}</p>
+
+                {% if is_owner %}
+                    <a href="{% url 'edit_house' house.pk %}" class="btn btn-outline-primary mb-2">Edit House</a>
+                    <a href="{% url 'delete_house' house.pk %}" class="btn btn-outline-danger">Delete House</a>
+                {% elif user.is_authenticated %}
+                    <form method="post" action="{% url 'toggle_favorite' house.pk %}" class="mb-2">
+                        {% csrf_token %}
+                        {% if is_favorited %}
+                            <button type="submit" class="btn btn-danger w-100"><i class="bi bi-heart-fill"></i> Remove from Favorites</button>
+                        {% else %}
+                            <button type="submit" class="btn btn-outline-danger w-100"><i class="bi bi-heart"></i> Save to Favorites</button>
+                        {% endif %}
+                    </form>
+                    <a href="{% url 'send_rental_request' house.pk %}" class="btn btn-primary w-100">Send Rental Request</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline-danger w-100 mb-2"><i class="bi bi-heart"></i> Login to Save</a>
+                    <a href="{% url 'login' %}" class="btn btn-primary w-100">Login to Request</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {% if similar_houses %}
+        <h4 class="mt-5 mb-4">Similar Houses</h4>
+        <div class="row g-4">
+            {% for house in similar_houses %}
+                {% include 'components/house_card.html' %}
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}My Houses — GHARPATTI BAA{% endblock %}
+{% block content %}
+<div class="container section-padding">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 page-header">
+        <div>
+            <p class="section-label mb-1">Owner Panel</p>
+            <h2>My Houses</h2>
+            <p>{{ houses|length }} listing{{ houses|length|pluralize }} total</p>
+        </div>
+        <a href="{% url 'add_house' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add House</a>
+    </div>
+
+    <div class="row g-4">
+        {% for house in houses %}
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100">
+                    <div class="position-relative">
+                        {% if house.image %}
+                            <img src="{{ house.image.url }}" class="card-img-top" style="height:160px; object-fit:cover;">
+                        {% else %}
+                            <div class="bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center" style="height:160px;">
+                                <i class="bi bi-house-door fs-1 text-secondary"></i>
+                            </div>
+                        {% endif %}
+                        <span class="status-pill {{ house.status }} position-absolute" style="top:10px; left:10px;">
+                            {{ house.get_status_display }}
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="mb-1">{{ house.title }}</h6>
+                        <p class="text-muted small mb-3">Rs. {{ house.price|floatformat:0 }}/mo</p>
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'house_detail' house.pk %}" class="btn btn-sm btn-outline-primary flex-fill">View</a>
+                            <a href="{% url 'edit_house' house.pk %}" class="btn btn-sm btn-outline-secondary flex-fill">Edit</a>
+                            <a href="{% url 'delete_house' house.pk %}" class="btn btn-sm btn-outline-danger flex-fill">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty-state">
+                <i class="bi bi-house-add"></i>
+                <p class="mb-0">You haven't added any houses yet. <a href="{% url 'add_house' %}">Add your first house</a>.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

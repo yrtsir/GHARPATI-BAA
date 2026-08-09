@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}My Profile — GHARPATTI BAA{% endblock %}
+{% block content %}
+<div class="container section-padding" style="max-width: 650px;">
+    <div class="page-header">
+        <p class="section-label mb-1">Account</p>
+        <h2>My Profile</h2>
+    </div>
+
+    <div class="card border-0" style="box-shadow: 0 8px 32px rgba(20,51,44,0.08);">
+        <div class="form-card-header d-flex align-items-center gap-3">
+            {% if profile.profile_image %}
+                <img src="{{ profile.profile_image.url }}" class="rounded-circle" style="width:64px; height:64px; object-fit:cover; border: 3px solid rgba(255,255,255,0.3);">
+            {% else %}
+                <div class="avatar-circle" style="width:64px; height:64px; font-size:1.4rem; background: rgba(255,255,255,0.15);">
+                    {{ user.username|slice:":2"|upper }}
+                </div>
+            {% endif %}
+            <div>
+                <h3 class="mb-0">{{ user.username }}</h3>
+                <p class="mb-0" style="opacity:0.85;">{{ profile.role|title }} Account</p>
+            </div>
+        </div>
+        <div class="form-card-body">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">{{ form.phone.label }}</label>
+                    {{ form.phone }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">{{ form.address.label }}</label>
+                    {{ form.address }}
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">{{ form.profile_image.label }}</label>
+                    {{ form.profile_image }}
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2">Save Changes</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

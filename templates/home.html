@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block title %}GHARPATTI BAA — Find Your Perfect Home{% endblock %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero-section text-white">
+    <div class="container section-padding text-center">
+        <h1 class="display-4 fw-bold mb-3">Find Your Perfect Home</h1>
+        <p class="lead mb-4">Discover comfortable homes, apartments and rooms at the right price.</p>
+
+        <form method="get" action="{% url 'house_list' %}" class="mx-auto bg-white rounded-pill p-2 d-flex shadow" style="max-width: 600px;">
+            <input type="text" name="q" class="form-control border-0 rounded-pill px-3" placeholder="Search by title, address or area...">
+            <button type="submit" class="btn btn-accent rounded-pill px-4 ms-2">
+                <i class="bi bi-search"></i> Search
+            </button>
+        </form>
+
+        <div class="mt-4">
+            <a href="{% url 'house_list' %}" class="btn btn-light rounded-pill px-4 me-2">Find a Home</a>
+            {% if not user.is_authenticated %}
+                <a href="{% url 'register' %}" class="btn btn-outline-light rounded-pill px-4">List Your Property</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED HOUSES -->
+<section class="container section-padding">
+    <h2 class="text-center mb-2">Featured Houses</h2>
+    <p class="text-center text-muted mb-5">Hand-picked homes available right now</p>
+
+    {% if featured_houses %}
+        <div class="row g-4">
+            {% for house in featured_houses %}
+                {% include 'components/house_card.html' %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center text-muted">No houses available yet. Check back soon!</p>
+    {% endif %}
+
+    <div class="text-center mt-4">
+        <a href="{% url 'house_list' %}" class="btn btn-primary px-4">View All Houses</a>
+    </div>
+</section>
+
+<!-- POPULAR AREAS -->
+<section class="bg-white section-padding">
+    <div class="container">
+        <h2 class="text-center mb-2">Popular Areas</h2>
+        <p class="text-center text-muted mb-5">Explore homes in these locations</p>
+        <div class="row g-3">
+            {% for area in popular_areas %}
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="{% url 'house_list' %}?q={{ area.name }}" class="text-decoration-none">
+                        <div class="card text-center p-3 h-100">
+                            <i class="bi bi-geo-alt-fill fs-3 mb-2" style="color: var(--accent-color);"></i>
+                            <span class="fw-500" style="color: var(--text-color);">{{ area.name }}</span>
+                        </div>
+                    </a>
+                </div>
+            {% empty %}
+                <p class="text-center text-muted">No areas added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="container section-padding">
+    <h2 class="text-center mb-5">Why Choose GHARPATTI BAA</h2>
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <i class="bi bi-shield-check fs-1 mb-3" style="color: var(--primary-color);"></i>
+            <h5>Verified Listings</h5>
+            <p class="text-muted">Every house is reviewed before it goes live, so you can browse with confidence.</p>
+        </div>
+        <div class="col-md-4">
+            <i class="bi bi-cash-coin fs-1 mb-3" style="color: var(--primary-color);"></i>
+            <h5>Fair Pricing</h5>
+            <p class="text-muted">Transparent prices with no hidden fees or middlemen.</p>
+        </div>
+        <div class="col-md-4">
+            <i class="bi bi-chat-dots fs-1 mb-3" style="color: var(--primary-color);"></i>
+            <h5>Direct Communication</h5>
+            <p class="text-muted">Message property owners directly and get quick responses.</p>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="bg-white section-padding">
+    <div class="container">
+        <h2 class="text-center mb-5">How It Works</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="fs-2 fw-bold mb-2" style="color: var(--accent-color);">1</div>
+                <h6>Search</h6>
+                <p class="text-muted small">Browse houses by area, price and type.</p>
+            </div>
+            <div class="col-md-3">
+                <div class="fs-2 fw-bold mb-2" style="color: var(--accent-color);">2</div>
+                <h6>Shortlist</h6>
+                <p class="text-muted small">Save your favorite houses to compare later.</p>
+            </div>
+            <div class="col-md-3">
+                <div class="fs-2 fw-bold mb-2" style="color: var(--accent-color);">3</div>
+                <h6>Request</h6>
+                <p class="text-muted small">Send a rental request directly to the owner.</p>
+            </div>
+            <div class="col-md-3">
+                <div class="fs-2 fw-bold mb-2" style="color: var(--accent-color);">4</div>
+                <h6>Move In</h6>
+                <p class="text-muted small">Get approved and move into your new home.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="text-white text-center section-padding" style="background-color: var(--primary-color);">
+    <div class="container">
+        <h2 class="mb-3">Ready to Find Your Next Home?</h2>
+        <p class="mb-4">Join GHARPATTI BAA today and start browsing hundreds of listings.</p>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'register' %}" class="btn btn-accent rounded-pill px-5">Get Started</a>
+        {% else %}
+            <a href="{% url 'house_list' %}" class="btn btn-accent rounded-pill px-5">Browse Houses</a>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

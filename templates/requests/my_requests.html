@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}My Requests — GHARPATTI BAA{% endblock %}
+{% block content %}
+<div class="container section-padding" style="max-width: 850px;">
+    <div class="page-header">
+        <p class="section-label mb-1">Activity</p>
+        <h2>My Rental Requests</h2>
+        <p>{{ requests|length }} request{{ requests|length|pluralize }} sent</p>
+    </div>
+
+    {% for r in requests %}
+        <div class="list-row-card d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="avatar-circle"><i class="bi bi-house"></i></div>
+                <div>
+                    <h6 class="mb-1"><a href="{% url 'house_detail' r.house.pk %}" class="text-decoration-none" style="color: var(--dark-color);">{{ r.house.title }}</a></h6>
+                    <p class="text-muted mb-0 small">Requested {{ r.created_at|date:"M d, Y" }}
+                        {% if r.message %} · "{{ r.message|truncatechars:60 }}"{% endif %}
+                    </p>
+                </div>
+            </div>
+            <div class="text-end">
+                <span class="status-pill {{ r.status }} mb-2">{{ r.get_status_display }}</span>
+                {% if r.status == 'pending' %}
+                    <form method="post" action="{% url 'cancel_request' r.pk %}" data-confirm="Are you sure you want to cancel this request?">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger d-block">Cancel</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <div class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <p class="mb-0">You haven't sent any rental requests yet. <a href="{% url 'house_list' %}">Browse houses</a>.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1245,6 +1245,14 @@ textarea.form-control { min-height: 120px; }
 }
 .empty-state h5 { color: var(--ink); margin-bottom: 0.4rem; }
 
+/* ============ REQUEST SUMMARY ============ */
+.request-house-summary {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+}
+
 /* ============ UTIL ============ */
 .divider { height: 1px; background: var(--border); border: none; margin: 1.5rem 0; }
 

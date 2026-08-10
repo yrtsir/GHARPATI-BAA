@@ -1,69 +1,140 @@
 {% extends 'base.html' %}
 {% block title %}{{ house.title }} — GHARPATTI BAA{% endblock %}
 {% block content %}
-<div class="container section-padding">
-    <div class="row g-4">
+<div class="container section-tight">
+
+    <a href="{% url 'house_list' %}" class="breadcrumb-link"><i class="bi bi-arrow-left"></i> Back to listings</a>
+
+    <div class="row g-4 g-lg-5">
+        <!-- LEFT: GALLERY + INFO -->
         <div class="col-lg-8">
-            {% if house.image %}
-                <img src="{{ house.image.url }}" class="img-fluid rounded-xl w-100 mb-4" style="max-height: 420px; object-fit:cover;">
-            {% else %}
-                <div class="bg-secondary bg-opacity-10 rounded-xl d-flex align-items-center justify-content-center mb-4" style="height: 300px;">
-                    <i class="bi bi-house-door fs-1 text-secondary"></i>
+            <div class="detail-gallery-main">
+                {% if house.image %}
+                    <img id="galleryMain" src="{{ house.image.url }}" alt="{{ house.title }}">
+                {% elif house.gallery_images.all %}
+                    <img id="galleryMain" src="{{ house.gallery_images.first.image.url }}" alt="{{ house.title }}">
+                {% else %}
+                    <span class="media-fallback"><i class="bi bi-house-door"></i></span>
+                {% endif %}
+                <span class="status-pill {{ house.status }}" style="position:absolute; top:16px; left:16px;">{{ house.get_status_display }}</span>
+            </div>
+
+            {% if house.gallery_images.all %}
+                <div class="detail-thumbs">
+                    {% if house.image %}
+                        <img src="{{ house.image.url }}" alt="{{ house.title }} main" onclick="document.getElementById('galleryMain').src=this.src">
+                    {% endif %}
+                    {% for img in house.gallery_images.all %}
+                        <img src="{{ img.image.url }}" alt="{{ house.title }} photo {{ forloop.counter }}" onclick="document.getElementById('galleryMain').src=this.src">
+                    {% endfor %}
                 </div>
             {% endif %}
 
-            <h2>{{ house.title }}</h2>
-            <p class="text-muted"><i class="bi bi-geo-alt"></i> {{ house.address }}, {{ house.area.name|default:"—" }}</p>
-            <p class="fs-3 fw-bold" style="color: var(--primary-color);">Rs. {{ house.price|floatformat:0 }} / month</p>
-
-            <div class="d-flex gap-4 text-muted mb-4">
-                <span><i class="bi bi-door-closed"></i> {{ house.bedrooms }} Bedrooms</span>
-                <span><i class="bi bi-droplet"></i> {{ house.bathrooms }} Bathrooms</span>
-                {% if house.parking %}<span><i class="bi bi-car-front"></i> Parking</span>{% endif %}
-                {% if house.furnished %}<span><i class="bi bi-house-check"></i> Furnished</span>{% endif %}
-                {% if house.pet_friendly %}<span><i class="bi bi-heart"></i> Pet Friendly</span>{% endif %}
+            <div class="mt-4">
+                <span class="property-type-tag" style="position:static; display:inline-block; margin-bottom:.75rem;">{{ house.get_house_type_display }}</span>
+                <h1 class="mb-2">{{ house.title }}</h1>
+                <p class="property-location mb-3" style="font-size:.95rem;"><i class="bi bi-geo-alt"></i> {{ house.address }}{% if house.area %}, {{ house.area.name }}{% endif %}</p>
             </div>
 
-            <h5>Description</h5>
-            <p>{{ house.description }}</p>
+            <!-- SPECS -->
+            <div class="spec-grid mb-4">
+                <div class="spec-tile">
+                    <div class="spec-ico"><i class="bi bi-door-open"></i></div>
+                    <div class="spec-val">{{ house.bedrooms }}</div>
+                    <div class="spec-key">Bedrooms</div>
+                </div>
+                <div class="spec-tile">
+                    <div class="spec-ico"><i class="bi bi-droplet"></i></div>
+                    <div class="spec-val">{{ house.bathrooms }}</div>
+                    <div class="spec-key">Bathrooms</div>
+                </div>
+                <div class="spec-tile">
+                    <div class="spec-ico"><i class="bi bi-building"></i></div>
+                    <div class="spec-val">{{ house.get_house_type_display }}</div>
+                    <div class="spec-key">Type</div>
+                </div>
+                <div class="spec-tile">
+                    <div class="spec-ico"><i class="bi bi-tag"></i></div>
+                    <div class="spec-val">{{ house.get_status_display }}</div>
+                    <div class="spec-key">Availability</div>
+                </div>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <h5 class="mb-2">About this property</h5>
+            <p style="white-space: pre-line;">{{ house.description }}</p>
+
+            <!-- AMENITIES -->
+            <h5 class="mt-4 mb-3">Amenities</h5>
+            <div class="amenity-list">
+                <span class="amenity-chip {% if not house.furnished %}off{% endif %}">
+                    <i class="bi {% if house.furnished %}bi-check-circle-fill{% else %}bi-x-circle{% endif %}"></i> Furnished
+                </span>
+                <span class="amenity-chip {% if not house.parking %}off{% endif %}">
+                    <i class="bi {% if house.parking %}bi-check-circle-fill{% else %}bi-x-circle{% endif %}"></i> Parking
+                </span>
+                <span class="amenity-chip {% if not house.pet_friendly %}off{% endif %}">
+                    <i class="bi {% if house.pet_friendly %}bi-check-circle-fill{% else %}bi-x-circle{% endif %}"></i> Pet Friendly
+                </span>
+            </div>
         </div>
 
+        <!-- RIGHT: BOOKING CARD -->
         <div class="col-lg-4">
-            <div class="card p-4">
-                <p class="mb-2"><strong>Status:</strong>
-                    <span class="badge bg-{% if house.status == 'available' %}success{% elif house.status == 'rented' %}secondary{% else %}warning{% endif %}">
-                        {{ house.get_status_display }}
-                    </span>
-                </p>
-                <p class="mb-3"><strong>Listed by:</strong> {{ house.owner.username }}</p>
+            <div class="booking-card">
+                <div class="property-price mb-1">Rs.&nbsp;{{ house.price|floatformat:0 }} <span class="per">/ month</span></div>
+                <div class="mb-2">
+                    <span class="status-pill {{ house.status }}">{{ house.get_status_display }}</span>
+                </div>
+
+                <div class="owner-row">
+                    <span class="avatar-circle">{{ house.owner.username|slice:":2"|upper }}</span>
+                    <div>
+                        <div class="fw-bold" style="line-height:1.2;">{{ house.owner.username }}</div>
+                        <div class="text-muted small">Property Owner</div>
+                    </div>
+                </div>
 
                 {% if is_owner %}
-                    <a href="{% url 'edit_house' house.pk %}" class="btn btn-outline-primary mb-2">Edit House</a>
-                    <a href="{% url 'delete_house' house.pk %}" class="btn btn-outline-danger">Delete House</a>
+                    <p class="text-muted small mb-3">This is your listing. Manage it below.</p>
+                    <a href="{% url 'edit_house' house.pk %}" class="btn btn-primary w-100 mb-2 btn-icon"><i class="bi bi-pencil-square"></i> Edit Property</a>
+                    <a href="{% url 'delete_house' house.pk %}" class="btn btn-outline-danger w-100 btn-icon"><i class="bi bi-trash"></i> Delete Property</a>
                 {% elif user.is_authenticated %}
                     <form method="post" action="{% url 'toggle_favorite' house.pk %}" class="mb-2">
                         {% csrf_token %}
                         {% if is_favorited %}
-                            <button type="submit" class="btn btn-danger w-100"><i class="bi bi-heart-fill"></i> Remove from Favorites</button>
+                            <button type="submit" class="btn btn-outline-danger w-100 btn-icon"><i class="bi bi-heart-fill"></i> Saved to Favorites</button>
                         {% else %}
-                            <button type="submit" class="btn btn-outline-danger w-100"><i class="bi bi-heart"></i> Save to Favorites</button>
+                            <button type="submit" class="btn btn-outline-primary w-100 btn-icon"><i class="bi bi-heart"></i> Save to Favorites</button>
                         {% endif %}
                     </form>
-                    <a href="{% url 'send_rental_request' house.pk %}" class="btn btn-primary w-100">Send Rental Request</a>
+                    {% if house.status == 'available' %}
+                        <a href="{% url 'send_rental_request' house.pk %}" class="btn btn-primary w-100 btn-icon"><i class="bi bi-send"></i> Send Rental Request</a>
+                    {% else %}
+                        <button class="btn btn-primary w-100" disabled>Currently Unavailable</button>
+                    {% endif %}
                 {% else %}
-                    <a href="{% url 'login' %}" class="btn btn-outline-danger w-100 mb-2"><i class="bi bi-heart"></i> Login to Save</a>
-                    <a href="{% url 'login' %}" class="btn btn-primary w-100">Login to Request</a>
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary w-100 mb-2 btn-icon"><i class="bi bi-heart"></i> Login to Save</a>
+                    <a href="{% url 'login' %}" class="btn btn-primary w-100 btn-icon"><i class="bi bi-send"></i> Login to Request</a>
                 {% endif %}
+
+                <hr class="divider">
+                <ul class="list-unstyled mb-0 small text-muted">
+                    <li class="d-flex justify-content-between py-1"><span>Listed</span><span class="text-dark fw-semibold">{{ house.created_at|date:"M d, Y" }}</span></li>
+                    <li class="d-flex justify-content-between py-1"><span>Property ID</span><span class="text-dark fw-semibold">#{{ house.pk }}</span></li>
+                </ul>
             </div>
         </div>
     </div>
 
     {% if similar_houses %}
-        <h4 class="mt-5 mb-4">Similar Houses</h4>
-        <div class="row g-4">
-            {% for house in similar_houses %}
-                {% include 'components/house_card.html' %}
-            {% endfor %}
+        <div class="mt-5 pt-4">
+            <h4 class="mb-4">Similar Properties</h4>
+            <div class="row g-4">
+                {% for house in similar_houses %}
+                    {% include 'components/house_card.html' %}
+                {% endfor %}
+            </div>
         </div>
     {% endif %}
 </div>

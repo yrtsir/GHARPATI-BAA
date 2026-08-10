@@ -1,16 +1,39 @@
 {% extends 'base.html' %}
 {% block title %}Send Rental Request — GHARPATTI BAA{% endblock %}
 {% block content %}
-<div class="container section-padding" style="max-width: 600px;">
-    <div class="card p-4">
-        <h3 class="mb-2">Send Rental Request</h3>
-        <p class="text-muted mb-4">For: <strong>{{ house.title }}</strong> — Rs. {{ house.price|floatformat:0 }}/month</p>
-        <form method="post">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit" class="btn btn-primary w-100 mt-2">Submit Request</button>
-        </form>
-        <a href="{% url 'house_detail' house.pk %}" class="btn btn-outline-secondary w-100 mt-2">Cancel</a>
+<div class="container section-padding" style="max-width: 640px;">
+    <div class="card border-0" style="box-shadow: 0 8px 32px rgba(20,51,44,0.1);">
+        <div class="form-card-header">
+            <h3>Send Rental Request</h3>
+            <p class="mb-0" style="opacity: 0.85;">Introduce yourself to the owner and share when you'd like to move in.</p>
+        </div>
+        <div class="form-card-body">
+            <div class="request-house-summary d-flex align-items-center gap-3 mb-4">
+                <div class="avatar-circle"><i class="bi bi-house-door"></i></div>
+                <div>
+                    <h6 class="mb-1">{{ house.title }}</h6>
+                    <p class="text-muted mb-0 small">Rs. {{ house.price|floatformat:0 }} / month · {{ house.area }}</p>
+                </div>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <div class="form-text">{{ field.help_text }}</div>
+                        {% endif %}
+                        {% for error in field.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary w-100 py-2 mt-2">Submit Request</button>
+                <a href="{% url 'house_detail' house.pk %}" class="btn btn-outline-secondary w-100 mt-2">Cancel</a>
+            </form>
+        </div>
     </div>
 </div>
 {% endblock %}

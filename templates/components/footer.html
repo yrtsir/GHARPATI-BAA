@@ -1,27 +1,59 @@
 <footer class="site-footer mt-5">
     <div class="container py-5">
         <div class="row g-4">
-            <div class="col-md-4">
-                <h5><i class="bi bi-house-heart-fill"></i> GHARPATTI BAA</h5>
-                <p class="text-light-50">Find Your Perfect Home. Discover comfortable homes, apartments and rooms at the right price.</p>
+            <div class="col-lg-4 col-md-6">
+                <a href="{% url 'home' %}" class="footer-brand text-decoration-none">
+                    <i class="bi bi-house-heart-fill"></i> GHARPATTI BAA
+                </a>
+                <p class="mb-4" style="max-width: 34ch;">Find Your Perfect Home. Discover verified homes, apartments and rooms — and connect directly with trusted property owners.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                </div>
             </div>
-            <div class="col-md-4">
-                <h6>Quick Links</h6>
-                <ul class="list-unstyled">
+
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6>Explore</h6>
+                <ul class="footer-links">
                     <li><a href="{% url 'home' %}">Home</a></li>
-                    <li><a href="{% url 'house_list' %}">Find a Home</a></li>
-                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'house_list' %}">Find Houses</a></li>
+                    <li><a href="{% url 'about' %}">About Us</a></li>
                     <li><a href="{% url 'contact' %}">Contact</a></li>
                 </ul>
             </div>
-            <div class="col-md-4">
-                <h6>Contact Us</h6>
-                <p class="text-light-50 mb-1"><i class="bi bi-geo-alt"></i> Kathmandu, Nepal</p>
-                <p class="text-light-50 mb-1"><i class="bi bi-envelope"></i> info@gharpattibaa.com</p>
-                <p class="text-light-50"><i class="bi bi-telephone"></i> +977-1-4XXXXXX</p>
+
+            <div class="col-lg-3 col-md-6 col-6">
+                <h6>Account</h6>
+                <ul class="footer-links">
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                        <li><a href="{% url 'profile' %}">My Profile</a></li>
+                        <li><a href="{% url 'logout' %}">Logout</a></li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}">Login</a></li>
+                        <li><a href="{% url 'register' %}">Create Account</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <h6>Get In Touch</h6>
+                <ul class="footer-contact list-unstyled">
+                    <li><i class="bi bi-geo-alt"></i> Kathmandu, Nepal</li>
+                    <li><i class="bi bi-envelope"></i> info@gharpattibaa.com</li>
+                    <li><i class="bi bi-telephone"></i> +977-1-4XXXXXX</li>
+                </ul>
             </div>
         </div>
-        <hr class="border-light-50 mt-4">
-        <p class="text-center text-light-50 mb-0 small">&copy; 2026 GHARPATTI BAA. All rights reserved.</p>
+
+        <div class="footer-bottom">
+            <p class="mb-0">&copy; 2026 GHARPATTI BAA. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
     </div>
 </footer>

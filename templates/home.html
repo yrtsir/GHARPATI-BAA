@@ -1,33 +1,83 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}GHARPATTI BAA — Find Your Perfect Home{% endblock %}
 {% block content %}
 
 <!-- HERO -->
-<section class="hero-section text-white">
-    <div class="container section-padding text-center">
-        <h1 class="display-4 fw-bold mb-3">Find Your Perfect Home</h1>
-        <p class="lead mb-4">Discover comfortable homes, apartments and rooms at the right price.</p>
+<section class="hero" style="--hero-image: url('{% static 'images/hero-home.png' %}');">
+    <div class="container hero-inner">
+        <span class="eyebrow"><i class="bi bi-house-heart"></i> Nepal's trusted rental platform</span>
+        <h1>Find Your Perfect Home</h1>
+        <p class="lead">Browse verified homes, apartments and rooms across the country. Compare listings, save favorites, and rent directly from owners — no brokers, no guesswork.</p>
 
-        <form method="get" action="{% url 'house_list' %}" class="mx-auto bg-white rounded-pill p-2 d-flex shadow" style="max-width: 600px;">
-            <input type="text" name="q" class="form-control border-0 rounded-pill px-3" placeholder="Search by title, address or area...">
-            <button type="submit" class="btn btn-accent rounded-pill px-4 ms-2">
-                <i class="bi bi-search"></i> Search
-            </button>
-        </form>
-
-        <div class="mt-4">
-            <a href="{% url 'house_list' %}" class="btn btn-light rounded-pill px-4 me-2">Find a Home</a>
-            {% if not user.is_authenticated %}
-                <a href="{% url 'register' %}" class="btn btn-outline-light rounded-pill px-4">List Your Property</a>
-            {% endif %}
+        <!-- SEARCH -->
+        <div class="search-panel">
+            <form method="get" action="{% url 'house_list' %}">
+                <div class="search-grid">
+                    <div class="search-field">
+                        <label for="hero-q">Location / Keyword</label>
+                        <input type="text" id="hero-q" name="q" placeholder="Area, address or title">
+                    </div>
+                    <div class="search-field">
+                        <label for="hero-area">Area</label>
+                        <select id="hero-area" name="area">
+                            <option value="">All areas</option>
+                            {% for area in popular_areas %}
+                                <option value="{{ area.id }}">{{ area.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label for="hero-type">Property Type</label>
+                        <select id="hero-type" name="house_type">
+                            <option value="">Any type</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="flat">Flat</option>
+                            <option value="room">Room</option>
+                            <option value="villa">Villa</option>
+                            <option value="house">House</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label for="hero-beds">Bedrooms</label>
+                        <select id="hero-beds" name="bedrooms">
+                            <option value="">Any</option>
+                            <option value="1">1+</option>
+                            <option value="2">2+</option>
+                            <option value="3">3+</option>
+                            <option value="4">4+</option>
+                        </select>
+                    </div>
+                    <div class="search-submit">
+                        <button type="submit" class="btn btn-accent btn-icon"><i class="bi bi-search"></i> Search</button>
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
 </section>
 
+<!-- POPULAR AREAS -->
+{% if popular_areas %}
+<section class="container pt-5">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="text-muted fw-semibold me-2 small text-uppercase" style="letter-spacing:.06em;">Popular areas:</span>
+        {% for area in popular_areas %}
+            <a href="{% url 'house_list' %}?area={{ area.id }}" class="area-chip"><i class="bi bi-geo-alt-fill"></i> {{ area.name }}</a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
 <!-- FEATURED HOUSES -->
 <section class="container section-padding">
-    <h2 class="text-center mb-2">Featured Houses</h2>
-    <p class="text-center text-muted mb-5">Hand-picked homes available right now</p>
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+        <div>
+            <span class="section-label">Handpicked</span>
+            <h2 class="mt-1 mb-0">Featured Properties</h2>
+        </div>
+        <a href="{% url 'house_list' %}" class="btn btn-outline-primary btn-icon">View all <i class="bi bi-arrow-right"></i></a>
+    </div>
 
     {% if featured_houses %}
         <div class="row g-4">
@@ -36,97 +86,120 @@
             {% endfor %}
         </div>
     {% else %}
-        <p class="text-center text-muted">No houses available yet. Check back soon!</p>
-    {% endif %}
-
-    <div class="text-center mt-4">
-        <a href="{% url 'house_list' %}" class="btn btn-primary px-4">View All Houses</a>
-    </div>
-</section>
-
-<!-- POPULAR AREAS -->
-<section class="bg-white section-padding">
-    <div class="container">
-        <h2 class="text-center mb-2">Popular Areas</h2>
-        <p class="text-center text-muted mb-5">Explore homes in these locations</p>
-        <div class="row g-3">
-            {% for area in popular_areas %}
-                <div class="col-6 col-md-4 col-lg-2">
-                    <a href="{% url 'house_list' %}?q={{ area.name }}" class="text-decoration-none">
-                        <div class="card text-center p-3 h-100">
-                            <i class="bi bi-geo-alt-fill fs-3 mb-2" style="color: var(--accent-color);"></i>
-                            <span class="fw-500" style="color: var(--text-color);">{{ area.name }}</span>
-                        </div>
-                    </a>
-                </div>
-            {% empty %}
-                <p class="text-center text-muted">No areas added yet.</p>
-            {% endfor %}
+        <div class="empty-state">
+            <div class="empty-icon"><i class="bi bi-house-door"></i></div>
+            <h5>No properties available yet</h5>
+            <p class="mb-0">New homes are added regularly. Check back soon!</p>
         </div>
-    </div>
+    {% endif %}
 </section>
 
 <!-- WHY CHOOSE US -->
-<section class="container section-padding">
-    <h2 class="text-center mb-5">Why Choose GHARPATTI BAA</h2>
-    <div class="row g-4 text-center">
-        <div class="col-md-4">
-            <i class="bi bi-shield-check fs-1 mb-3" style="color: var(--primary-color);"></i>
-            <h5>Verified Listings</h5>
-            <p class="text-muted">Every house is reviewed before it goes live, so you can browse with confidence.</p>
+<section class="bg-white section-padding">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-label">Why GHARPATTI BAA</span>
+            <h2 class="mt-1">A better way to rent</h2>
+            <p class="text-muted mx-auto" style="max-width: 52ch;">Everything you need to find, compare and secure your next home with total confidence.</p>
         </div>
-        <div class="col-md-4">
-            <i class="bi bi-cash-coin fs-1 mb-3" style="color: var(--primary-color);"></i>
-            <h5>Fair Pricing</h5>
-            <p class="text-muted">Transparent prices with no hidden fees or middlemen.</p>
-        </div>
-        <div class="col-md-4">
-            <i class="bi bi-chat-dots fs-1 mb-3" style="color: var(--primary-color);"></i>
-            <h5>Direct Communication</h5>
-            <p class="text-muted">Message property owners directly and get quick responses.</p>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <span class="feature-icon"><i class="bi bi-patch-check"></i></span>
+                    <h5>Verified Properties</h5>
+                    <p>Every listing is reviewed before going live, so you browse with confidence.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <span class="feature-icon"><i class="bi bi-send-check"></i></span>
+                    <h5>Easy Rental Requests</h5>
+                    <p>Send a request in one click and track its status from your dashboard.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <span class="feature-icon"><i class="bi bi-people"></i></span>
+                    <h5>Trusted Owners</h5>
+                    <p>Communicate directly with genuine property owners — no middlemen.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <span class="feature-icon"><i class="bi bi-sliders"></i></span>
+                    <h5>Powerful Search</h5>
+                    <p>Filter by area, price, type, bedrooms and amenities to find the right fit.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <span class="feature-icon"><i class="bi bi-lightning-charge"></i></span>
+                    <h5>Simple Process</h5>
+                    <p>From search to move-in, every step is clear, quick and transparent.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <span class="feature-icon"><i class="bi bi-shield-lock"></i></span>
+                    <h5>Secure Platform</h5>
+                    <p>Your account and activity are protected with consistent, reliable rules.</p>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="bg-white section-padding">
-    <div class="container">
-        <h2 class="text-center mb-5">How It Works</h2>
-        <div class="row g-4 text-center">
-            <div class="col-md-3">
-                <div class="fs-2 fw-bold mb-2" style="color: var(--accent-color);">1</div>
+<section class="container section-padding">
+    <div class="text-center mb-5">
+        <span class="section-label">Simple Steps</span>
+        <h2 class="mt-1">How It Works</h2>
+    </div>
+    <div class="row g-4">
+        <div class="col-6 col-md-3">
+            <div class="step-item">
+                <div class="step-num">1</div>
                 <h6>Search</h6>
-                <p class="text-muted small">Browse houses by area, price and type.</p>
+                <p>Browse listings by area, price and property type.</p>
             </div>
-            <div class="col-md-3">
-                <div class="fs-2 fw-bold mb-2" style="color: var(--accent-color);">2</div>
-                <h6>Shortlist</h6>
-                <p class="text-muted small">Save your favorite houses to compare later.</p>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="step-item">
+                <div class="step-num">2</div>
+                <h6>Explore</h6>
+                <p>View photos, amenities and details, and save favorites.</p>
             </div>
-            <div class="col-md-3">
-                <div class="fs-2 fw-bold mb-2" style="color: var(--accent-color);">3</div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="step-item">
+                <div class="step-num">3</div>
                 <h6>Request</h6>
-                <p class="text-muted small">Send a rental request directly to the owner.</p>
+                <p>Send a rental request directly to the owner.</p>
             </div>
-            <div class="col-md-3">
-                <div class="fs-2 fw-bold mb-2" style="color: var(--accent-color);">4</div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="step-item">
+                <div class="step-num">4</div>
                 <h6>Move In</h6>
-                <p class="text-muted small">Get approved and move into your new home.</p>
+                <p>Get approved and settle into your new home.</p>
             </div>
         </div>
     </div>
 </section>
 
 <!-- CTA -->
-<section class="text-white text-center section-padding" style="background-color: var(--primary-color);">
-    <div class="container">
-        <h2 class="mb-3">Ready to Find Your Next Home?</h2>
-        <p class="mb-4">Join GHARPATTI BAA today and start browsing hundreds of listings.</p>
-        {% if not user.is_authenticated %}
-            <a href="{% url 'register' %}" class="btn btn-accent rounded-pill px-5">Get Started</a>
-        {% else %}
-            <a href="{% url 'house_list' %}" class="btn btn-accent rounded-pill px-5">Browse Houses</a>
-        {% endif %}
+<section class="container pb-5">
+    <div class="cta-band text-center px-3 py-5 py-md-5">
+        <div class="position-relative py-2">
+            <h2 class="mb-3">Ready to Find Your New Home?</h2>
+            <p class="mb-4 mx-auto" style="max-width: 46ch;">Join GHARPATTI BAA today and start browsing hundreds of verified listings across Nepal.</p>
+            {% if not user.is_authenticated %}
+                <a href="{% url 'register' %}" class="btn btn-accent btn-lg me-2">Get Started Free</a>
+                <a href="{% url 'house_list' %}" class="btn btn-outline-light btn-lg">Explore Properties</a>
+            {% else %}
+                <a href="{% url 'house_list' %}" class="btn btn-accent btn-lg">Explore Properties</a>
+            {% endif %}
+        </div>
     </div>
 </section>
 
